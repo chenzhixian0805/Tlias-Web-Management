@@ -19,7 +19,7 @@ import java.util.Arrays;
 public class LogAspect {
     @Autowired
     private OperateLogMapper operateLogMapper;
-    // 自定义安全存储长度，根据你的数据库字段调整，TEXT建议≤60000，MEDIUMTEXT可适当放大
+    // 自定义安全存储长度，根据你的数据库字段调整，TEXT建议≤60000，MEDIUMTEXT可适当放大大大
     private static final int MAX_SAVE_LENGTH = 60000;
     // 切点：拦截 com.itcast.controller 下所有接口方法
     @Pointcut("execution(* com.itcast.controller.*.*(..))")
