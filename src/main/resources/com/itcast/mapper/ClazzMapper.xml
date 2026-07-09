@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+
+<!--
+  1.SQL语句较为简单那么可以直接使用注解形式即可，但是SQL语句较为复杂那么就需要使用使用SQL映射文件
+  2.namespace表示Mapper接口的全路径名称
+  3.id表示Mapper接口方法的名称
+  4.concat函数的作用是可以将多个字符串直接进行拼接处理
+  5.动态SQL
+     ①随着用户的输入或者外部条件的变化而变化的SQL
+     ②<if>：判断条件是否成立，如果条件为true则执行SQL
+     ③<where>：根据查询条件，来生成where关键字，并会自动去除条件
+-->
+<mapper namespace="com.itcast.mapper.ClazzMapper">
+    <!--  该select标签对应的就是list方法-->
+    <select id="list" resultType="com.itcast.pojo.Clazz">
+        select
+        c.*,e.name masterName
+        from
+        clazz c left join emp e
+        on
+        c.master_id = e.id
+        <where>
+            <if test="name != null and name != ''">
+                c.name like concat('%',#{name},'%')
+            </if>
+            <if test="begin != null and end != null">
+                and c.begin_date between #{begin} and #{end}
+            </if>
+        </where>
+        order by
+        c.update_time desc limit #{start},#{pageSize}
+    </select>
+
+    <!--  该select标签对应的就是count方法-->
+    <select id="count" resultType="java.lang.Long">
+        select
+        count(*)
+        from
+        clazz c left join emp e
+        on
+        c.master_id = e.id
+        <where>
+            <if test="name != null and name != ''">
+                c.name like concat('%',#{name},'%')
+            </if>
+            <if test="begin != null and end != null">
+                and c.begin_date between #{begin} and #{end}
+            </if>
+        </where>
+    </select>
+</mapper>
